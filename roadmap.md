@@ -9,3 +9,11 @@
 - [x] Connect the existing Telegram bot and verify real Stars invoice creation
 - [x] Verify core flows in desktop and mobile browsers
 - [x] Save the verified build in the project repository
+- [ ] Replace local player state with verified Telegram accounts and signed TON wallet links
+- [ ] Move points, referrals, streaks and the shared leaderboard to trusted server actions
+- [ ] Build the six-category trait catalog, server rarity rolls, owned inventory and duplicate fusion
+- [ ] Generate reference-guided Putya portraits with Lovable AI and save a private player gallery
+- [ ] Add 3 daily Sparks, one-Spark renders and balanced Telegram Stars packs with verified fulfillment
+- [ ] Update all five club screens for live accounts, collection, Sparks and gallery
+- [ ] Test security rules, progression, AI generation and core mobile/desktop flows
+- [ ] Save the real backend and AI forge build in the project repository
