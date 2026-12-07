@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Putya's Club uses five public TanStack routes behind one mini-app shell; public catalog data comes from Lovable Cloud, while pre-identity player progression is stored on the current device.
+- Telegram Stars invoices are created server-side through the linked Telegram connector; TON Connect uses a same-origin dynamic manifest so preview and published hosts both work.

@@ -14,7 +14,191 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      daily_challenges: {
+        Row: {
+          created_at: string
+          day_index: number
+          id: string
+          is_active: boolean
+          prompt: string
+          slug: string
+          sponsor_name: string | null
+          sponsor_url: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day_index: number
+          id?: string
+          is_active?: boolean
+          prompt: string
+          slug: string
+          sponsor_name?: string | null
+          sponsor_url?: string | null
+          title: string
+        }
+        Update: {
+          created_at?: string
+          day_index?: number
+          id?: string
+          is_active?: boolean
+          prompt?: string
+          slug?: string
+          sponsor_name?: string | null
+          sponsor_url?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      leaderboard_players: {
+        Row: {
+          created_at: string
+          display_name: string
+          handle: string
+          id: string
+          is_preview: boolean
+          points: number
+          rank_title: string
+          streak_days: number
+          weekly_points: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          handle: string
+          id?: string
+          is_preview?: boolean
+          points?: number
+          rank_title?: string
+          streak_days?: number
+          weekly_points?: number
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          handle?: string
+          id?: string
+          is_preview?: boolean
+          points?: number
+          rank_title?: string
+          streak_days?: number
+          weekly_points?: number
+        }
+        Relationships: []
+      }
+      reward_wallets: {
+        Row: {
+          id: string
+          label: string
+          public_note: string
+          putya_balance: number
+          status: string
+          ton_balance: number
+          updated_at: string
+          wallet_address: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          label: string
+          public_note: string
+          putya_balance?: number
+          status: string
+          ton_balance?: number
+          updated_at?: string
+          wallet_address?: string | null
+        }
+        Update: {
+          id?: string
+          label?: string
+          public_note?: string
+          putya_balance?: number
+          status?: string
+          ton_balance?: number
+          updated_at?: string
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
+      seasons: {
+        Row: {
+          created_at: string
+          description: string
+          ends_at: string | null
+          id: string
+          name: string
+          slug: string
+          starts_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description: string
+          ends_at?: string | null
+          id?: string
+          name: string
+          slug: string
+          starts_at?: string | null
+          status: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          ends_at?: string | null
+          id?: string
+          name?: string
+          slug?: string
+          starts_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      shop_items: {
+        Row: {
+          badge: string | null
+          category: string
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          is_nft: boolean
+          name: string
+          slug: string
+          sort_order: number
+          stars_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          badge?: string | null
+          category: string
+          created_at?: string
+          description: string
+          id?: string
+          is_active?: boolean
+          is_nft?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          stars_price: number
+        }
+        Update: {
+          badge?: string | null
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          is_nft?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          stars_price?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

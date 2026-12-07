@@ -10,33 +10,103 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ForgeRouteImport } from './routes/forge'
+import { Route as RewardsRouteImport } from './routes/rewards'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
+import { Route as WantedRouteImport } from './routes/wanted'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgeRoute = ForgeRouteImport.update({
+  id: '/forge',
+  path: '/forge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TonconnectManifestDotjsonRoute =
+  TonconnectManifestDotjsonRouteImport.update({
+    id: '/tonconnect-manifest.json',
+    path: '/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WantedRoute = WantedRouteImport.update({
+  id: '/wanted',
+  path: '/wanted',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/forge': typeof ForgeRoute
+  '/rewards': typeof RewardsRoute
+  '/shop': typeof ShopRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wanted': typeof WantedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/forge': typeof ForgeRoute
+  '/rewards': typeof RewardsRoute
+  '/shop': typeof ShopRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wanted': typeof WantedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/forge': typeof ForgeRoute
+  '/rewards': typeof RewardsRoute
+  '/shop': typeof ShopRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wanted': typeof WantedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/forge'
+    | '/rewards'
+    | '/shop'
+    | '/tonconnect-manifest.json'
+    | '/wanted'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/forge'
+    | '/rewards'
+    | '/shop'
+    | '/tonconnect-manifest.json'
+    | '/wanted'
+  id:
+    | '__root__'
+    | '/'
+    | '/forge'
+    | '/rewards'
+    | '/shop'
+    | '/tonconnect-manifest.json'
+    | '/wanted'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ForgeRoute: typeof ForgeRoute
+  RewardsRoute: typeof RewardsRoute
+  ShopRoute: typeof ShopRoute
+  TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
+  WantedRoute: typeof WantedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +118,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forge': {
+      id: '/forge'
+      path: '/forge'
+      fullPath: '/forge'
+      preLoaderRoute: typeof ForgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tonconnect-manifest.json': {
+      id: '/tonconnect-manifest.json'
+      path: '/tonconnect-manifest.json'
+      fullPath: '/tonconnect-manifest.json'
+      preLoaderRoute: typeof TonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wanted': {
+      id: '/wanted'
+      path: '/wanted'
+      fullPath: '/wanted'
+      preLoaderRoute: typeof WantedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ForgeRoute: ForgeRoute,
+  RewardsRoute: RewardsRoute,
+  ShopRoute: ShopRoute,
+  TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
+  WantedRoute: WantedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
