@@ -31,5 +31,5 @@ use the editor.
 
 ## Architecture
 
-- Putya's Club uses five public TanStack routes behind one mini-app shell; public catalog data comes from Lovable Cloud, while pre-identity player progression is stored on the current device.
-- Telegram Stars invoices are created server-side through the linked Telegram connector; TON Connect uses a same-origin dynamic manifest so preview and published hosts both work.
+- Putya's Club uses five public TanStack routes behind one mini-app shell; Telegram-verified accounts, trusted points, trait inventory and referrals live in Lovable Cloud, and AI renders stay private unless the owner shares them with the club.
+- Telegram Stars invoices are created server-side through the linked Telegram connector and fulfilled only by the verified public webhook; TON Connect uses a same-origin dynamic manifest and wallet ownership requires a verified ton_proof signature.

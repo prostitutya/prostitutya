@@ -8,6 +8,13 @@
       "when": 1796674087698,
       "tag": "0000_create_putya_club_public_data",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796675875067,
+      "tag": "0001_real_ai_forge_accounts_traits_sparks",
+      "breakpoints": true
     }
   ]
 }

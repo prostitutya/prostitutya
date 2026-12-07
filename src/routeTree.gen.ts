@@ -15,6 +15,8 @@ import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as WantedRouteImport } from './routes/wanted'
+import { Route as ApiPublicRenderIdRouteImport } from './routes/api/public/render/$id'
+import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +49,17 @@ const WantedRoute = WantedRouteImport.update({
   path: '/wanted',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRenderIdRoute = ApiPublicRenderIdRouteImport.update({
+  id: '/api/public/render/$id',
+  path: '/api/public/render/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTelegramWebhookRoute =
+  ApiPublicTelegramWebhookRouteImport.update({
+    id: '/api/public/telegram/webhook',
+    path: '/api/public/telegram/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -55,6 +68,8 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/render/$id': typeof ApiPublicRenderIdRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -63,6 +78,8 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/render/$id': typeof ApiPublicRenderIdRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -72,6 +89,8 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/render/$id': typeof ApiPublicRenderIdRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -82,6 +101,8 @@ export interface FileRouteTypes {
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/render/$id'
+    | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -90,6 +111,8 @@ export interface FileRouteTypes {
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/render/$id'
+    | '/api/public/telegram/webhook'
   id:
     | '__root__'
     | '/'
@@ -98,6 +121,8 @@ export interface FileRouteTypes {
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/render/$id'
+    | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,6 +132,8 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   WantedRoute: typeof WantedRoute
+  ApiPublicRenderIdRoute: typeof ApiPublicRenderIdRoute
+  ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -153,6 +180,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WantedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/render/$id': {
+      id: '/api/public/render/$id'
+      path: '/api/public/render/$id'
+      fullPath: '/api/public/render/$id'
+      preLoaderRoute: typeof ApiPublicRenderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/telegram/webhook': {
+      id: '/api/public/telegram/webhook'
+      path: '/api/public/telegram/webhook'
+      fullPath: '/api/public/telegram/webhook'
+      preLoaderRoute: typeof ApiPublicTelegramWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -163,6 +204,8 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
   WantedRoute: WantedRoute,
+  ApiPublicRenderIdRoute: ApiPublicRenderIdRoute,
+  ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

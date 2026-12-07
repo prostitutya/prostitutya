@@ -1,4 +1,4 @@
-import type { MemeLook } from "@/components/player";
+import type { MemeLook } from "@/components/putya-portrait";
 
 function token(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -52,7 +52,7 @@ export async function downloadPutyaMeme(imageUrl: string, look: MemeLook) {
   context.fillRect(0, 0, 1080, 18);
   context.font = "700 28px 'Space Grotesk', sans-serif";
   context.fillStyle = acid;
-  context.fillText(look.sticker.toUpperCase().slice(0, 24), 58, 82);
+  context.fillText((look.sticker ?? "").toUpperCase().slice(0, 24), 58, 82);
 
   if (look.eyewear === "shades") {
     context.fillStyle = foreground;

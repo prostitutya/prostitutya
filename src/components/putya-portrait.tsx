@@ -1,6 +1,12 @@
 import { Crown, Zap } from "lucide-react";
 import putyaArt from "@/assets/putya-original.jpg.asset.json";
-import type { MemeLook } from "./player";
+export interface MemeLook {
+  aura: "hot" | "ice" | "acid";
+  eyewear: "shades" | "hearts" | "visor";
+  headpiece: "none" | "halo" | "bolt" | "crown";
+  sticker?: string;
+  caption?: string;
+}
 import { cn } from "@/lib/utils";
 
 const auraClasses = {

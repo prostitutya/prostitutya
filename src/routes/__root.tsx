@@ -14,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { PlayerProvider } from "@/components/player";
+import { ClubAccountProvider } from "@/components/club-account";
 import { AppShell } from "@/components/app-shell";
 
 const FALLBACK_MANIFEST = "https://project--e5443cd8-365d-4b2a-b17e-37ec00a88489-dev.lovable.app/tonconnect-manifest.json";
@@ -102,12 +102,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <TonConnectUIProvider manifestUrl={manifestUrl}>
-        <PlayerProvider>
+        <ClubAccountProvider>
           <AppShell>
             <Outlet />
           </AppShell>
           <Toaster theme="dark" position="top-center" richColors closeButton />
-        </PlayerProvider>
+        </ClubAccountProvider>
       </TonConnectUIProvider>
     </QueryClientProvider>
   );

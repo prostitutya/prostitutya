@@ -7,6 +7,7 @@ export type TelegramWebApp = {
   openTelegramLink: (url: string) => void;
   initData: string;
   initDataUnsafe?: {
+    start_param?: string;
     user?: {
       first_name?: string;
       last_name?: string;
@@ -26,7 +27,7 @@ export function isTelegramMiniApp() {
 
 export function getTelegramDisplayName() {
   const user = getTelegramWebApp()?.initDataUnsafe?.user;
-  return user?.first_name || user?.username || "Guest Putya";
+  return user?.first_name || user?.username || "Club Putya";
 }
 
 export function shareToTelegram(text: string, url: string) {

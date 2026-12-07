@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Bolt, Clock3, Flame, LockKeyhole, Share2, Sparkles, Trophy, WandSparkles } from "lucide-react";
 import { clubQueryOptions, todaysChallenge } from "@/lib/club";
-import { usePlayer } from "@/components/player";
+import { useClubAccount } from "@/components/club-account";
 import { PutyaPortrait } from "@/components/putya-portrait";
 import { Eyebrow } from "@/components/brand";
 import { PunkButton, punkButtonStyles } from "@/components/ui/punk-button";
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { data } = useSuspenseQuery(clubQueryOptions);
-  const player = usePlayer();
+  const { snapshot } = useClubAccount();
   const challenge = todaysChallenge(data.challenges);
-  const look = { ...player.look, caption: "TOO GLAM TO BEHAVE", sticker: "MOST WANTED" };
+  const look = { aura: "hot" as const, eyewear: "shades" as const, headpiece: "crown" as const, caption: "TOO GLAM TO BEHAVE", sticker: "MOST WANTED" };
 
   return (
     <div className="space-y-8 md:space-y-12">
@@ -46,8 +46,8 @@ function HomePage() {
             <WalletButton />
           </div>
           <div className="mt-10 grid max-w-xl grid-cols-3 border-y border-border py-5">
-            <div><div className="font-display text-2xl font-bold md:text-3xl">{player.points.toLocaleString()}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Your points</div></div>
-            <div className="border-l border-border pl-5"><div className="font-display text-2xl font-bold text-acid md:text-3xl">{player.streak}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Day streak</div></div>
+            <div><div className="font-display text-2xl font-bold md:text-3xl">{snapshot?.account.points.toLocaleString() ?? "–"}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Your points</div></div>
+            <div className="border-l border-border pl-5"><div className="font-display text-2xl font-bold text-acid md:text-3xl">{snapshot?.account.streakDays ?? "–"}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Day streak</div></div>
             <div className="border-l border-border pl-5"><div className="font-display text-2xl font-bold text-primary md:text-3xl">00</div><div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">Season zero</div></div>
           </div>
         </div>
@@ -91,7 +91,7 @@ function HomePage() {
 
       <section className="grid gap-6 md:grid-cols-3">
         {[
-          { icon: WandSparkles, number: "01", title: "Craft your Putya", copy: "Stack eyewear, auras, headpieces and stickers. No two bad decisions look alike.", points: "Make it yours" },
+          { icon: WandSparkles, number: "01", title: "Craft your Putya", copy: "Mix six collectible traits and let real AI reimagine the original Putya. Every render joins your gallery.", points: "Make it yours" },
           { icon: Share2, number: "02", title: "Feed the timeline", copy: "Turn the daily hot take into a meme. Send it to Telegram or X without leaving the club.", points: "+100 share pts" },
           { icon: Trophy, number: "03", title: "Get Most Wanted", copy: "Memes, votes, invites and streaks push you up the weekly board. Looking innocent won't help.", points: "+500 invite pts" },
         ].map((item) => (
@@ -110,6 +110,7 @@ function HomePage() {
           <Link to="/wanted" className={punkButtonStyles({ variant: "outline", size: "sm" })}>Full leaderboard <ArrowRight className="size-3.5" /></Link>
         </div>
         <div className="mt-8 divide-y divide-border border-y border-border">
+          {data.players.length === 0 && <div className="py-6 text-sm text-muted-foreground">The live board opens with the first Telegram-verified club members.</div>}
           {data.players.slice(0, 3).map((player, index) => (
             <div key={player.id} className="grid grid-cols-[44px_1fr_auto] items-center gap-4 py-4">
               <span className="font-display text-2xl font-black text-primary">0{index + 1}</span>
