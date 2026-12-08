@@ -200,6 +200,14 @@
   50% { box-shadow: var(--shadow-neon); }
 }
 
+.heart-scene { background: var(--background); }
+.heart-scrim { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 38%, color-mix(in oklab, var(--background) 20%, transparent) 100%); }
+.heart-beat { animation: heart-beat 1.8s ease-in-out infinite; }
+@keyframes heart-beat { 0%, 35%, 65%, 100% { transform: scale(1); } 45%, 55% { transform: scale(1.13); } }
+@media (max-width: 640px) {
+  .heart-scrim { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 82%, transparent) 60%, color-mix(in oklab, var(--background) 50%, transparent) 100%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

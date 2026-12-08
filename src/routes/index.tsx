@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Bolt, Clock3, Flame, LockKeyhole, Share2, Sparkles, Trophy, WandSparkles } from "lucide-react";
+import { ArrowRight, Bolt, Clock3, Flame, Heart, LockKeyhole, Share2, Sparkles, Trophy, WandSparkles } from "lucide-react";
 import { clubQueryOptions, todaysChallenge } from "@/lib/club";
 import { useClubAccount } from "@/components/club-account";
 import { PutyaPortrait } from "@/components/putya-portrait";
@@ -60,6 +60,10 @@ function HomePage() {
           <div className="absolute bottom-0 right-0 z-20 bg-acid px-5 py-3 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-acid-foreground">Original troublemaker / 001</div>
         </div>
       </section>
+
+      <Link to="/heart" className="flex flex-wrap items-center justify-between gap-5 border-y border-primary/40 bg-primary/10 px-5 py-7 md:px-8">
+        <div className="flex items-center gap-4"><Heart className="heart-beat size-10 shrink-0 fill-primary text-primary" /><div><div className="text-[10px] font-bold uppercase text-acid">Heart Locket · live token pulse</div><h2 className="mt-2 font-display text-xl font-black uppercase md:text-2xl">Pump my heart?</h2><p className="mt-2 text-xs text-muted-foreground">Locket stats. On-chain receipts. A little chaos.</p></div></div><ArrowRight className="size-5 text-primary" />
+      </Link>
 
       <section className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
         <div className="noise-overlay relative overflow-hidden bg-primary p-6 text-primary-foreground md:p-10 clip-punk">

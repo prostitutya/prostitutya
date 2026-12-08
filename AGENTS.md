@@ -31,5 +31,7 @@ use the editor.
 
 ## Architecture
 
-- Putya's Club uses five public TanStack routes behind one mini-app shell; Telegram-verified accounts, trusted points, trait inventory and referrals live in Lovable Cloud, and AI renders stay private unless the owner shares them with the club.
+- Putya's Club uses public TanStack content routes behind one mini-app shell; Telegram-verified accounts, trusted points, trait inventory and referrals live in Lovable Cloud, and AI renders stay private unless the owner shares them with the club.
 - Telegram Stars invoices are created server-side through the linked Telegram connector and fulfilled only by the verified public webhook; TON Connect uses a same-origin dynamic manifest and wallet ownership requires a verified ton_proof signature.
+- Heart market reads use public provider APIs; swap preparation accepts only expiring HMAC-signed server routes and verifies the account's TON wallet, because client-supplied paths cannot safely determine outgoing funds.
+- Heart receipts distinguish verified distributor payouts, master supply burns and zero-address holdings; unavailable provenance stays unverified to avoid manufacturing financial metrics.

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ForgeRouteImport } from './routes/forge'
+import { Route as HeartRouteImport } from './routes/heart'
 import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const ForgeRoute = ForgeRouteImport.update({
   id: '/forge',
   path: '/forge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeartRoute = HeartRouteImport.update({
+  id: '/heart',
+  path: '/heart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RewardsRoute = RewardsRouteImport.update({
@@ -64,6 +70,7 @@ const ApiPublicTelegramWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/forge': typeof ForgeRoute
+  '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forge': typeof ForgeRoute
+  '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/forge': typeof ForgeRoute
+  '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/forge'
+    | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/forge'
+    | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/forge'
+    | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
@@ -128,6 +140,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ForgeRoute: typeof ForgeRoute
+  HeartRoute: typeof HeartRoute
   RewardsRoute: typeof RewardsRoute
   ShopRoute: typeof ShopRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
@@ -150,6 +163,13 @@ declare module '@tanstack/react-router' {
       path: '/forge'
       fullPath: '/forge'
       preLoaderRoute: typeof ForgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heart': {
+      id: '/heart'
+      path: '/heart'
+      fullPath: '/heart'
+      preLoaderRoute: typeof HeartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rewards': {
@@ -200,6 +220,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ForgeRoute: ForgeRoute,
+  HeartRoute: HeartRoute,
   RewardsRoute: RewardsRoute,
   ShopRoute: ShopRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,

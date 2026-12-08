@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Flame, Home, ShoppingBag, Trophy, Vault, WandSparkles } from "lucide-react";
+import { Flame, Heart, Home, ShoppingBag, Trophy, Vault, WandSparkles } from "lucide-react";
 import { Brand } from "./brand";
 import { WalletButton } from "./wallet-button";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ const navItems = [
   { to: "/wanted", label: "Wanted", icon: Trophy },
   { to: "/shop", label: "Glam shop", icon: ShoppingBag },
   { to: "/rewards", label: "Rewards", icon: Vault },
+  { to: "/heart", label: "Heart", icon: Heart },
 ] as const;
 
 const ticker = ["$PUTYA IS PRE-LAUNCH", "MAKE MEMES", "CAUSE DRAMA", "EARN POINTS", "STAY GLAM", "NO PAID ENTRIES"];
@@ -31,7 +32,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={item.to}
                   to={item.to}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-primary",
+                    "flex items-center gap-2 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-primary",
                     active && "bg-secondary text-primary",
                   )}
                 >
@@ -73,7 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-border bg-background/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl lg:hidden" aria-label="Mobile navigation">
+      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 border-t border-border bg-background/95 px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl lg:hidden" aria-label="Mobile navigation">
         {navItems.map((item) => {
           const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
           return (
