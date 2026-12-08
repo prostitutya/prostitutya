@@ -17,3 +17,6 @@
 - [x] Update all five club screens for live accounts, collection, Sparks and gallery
 - [x] Test security rules, progression, AI generation and core mobile/desktop flows
 - [x] Save the real backend and AI forge build in the project repository
+- [ ] Build Pump My Heart with verified Heart Locket market data and TON Connect swaps
+- [ ] Identify and track Heart Locket’s existing reward distributions and verifiable burns
+- [ ] Test live data, quotes, transaction states and mobile/desktop layouts
