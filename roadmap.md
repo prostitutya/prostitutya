@@ -20,3 +20,11 @@
 - [ ] Build Pump My Heart with verified Heart Locket market data and TON Connect swaps
 - [ ] Identify and track Heart Locket’s existing reward distributions and verifiable burns
 - [ ] Test live data, quotes, transaction states and mobile/desktop layouts
+- [ ] Build verified Putya battle entries, swipe voting, daily brackets and weekly Queen rewards
+- [ ] Add live Telegram gift catalog, Stars-balance checks, gift delivery and public Gift Vault
+- [ ] Add recipe-checked daily quests and growing streak chests
+- [ ] Build Putya Gangs, squad boosts and squad leaderboard
+- [ ] Add inline sharing, Story/X battle cards and referral recruitment
+- [ ] Add three-tap intro, haptics, sound, fullscreen, home-screen shortcut and forge motion
+- [ ] Add season close snapshots, public reward-wallet balances and top-up ledger
+- [ ] Test the full forge-to-battle loop and save the build; no admin panel or notification pings
