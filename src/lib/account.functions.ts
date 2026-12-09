@@ -27,6 +27,7 @@ export const identifyClubAccount = createServerFn({ method: "POST" })
     if (error) throw new Error("Your club account could not be opened. Please try again.");
     const payload = result as { account?: Tables<"club_accounts">; streakDrop?: unknown };
     if (!payload.account) throw new Error("Your club account could not be opened.");
+    await supabaseAdmin.rpc("ensure_daily_quest", { p_account: payload.account.id });
     return { snapshot: await getAccountSnapshot(payload.account.id), streakDrop: payload.streakDrop ?? null };
   });
 
@@ -34,6 +35,8 @@ export const getMyClubAccount = createServerFn({ method: "POST" })
   .inputValidator((input) => identityInput.parse(input))
   .handler(async ({ data }) => {
     const account = await verifiedAccount(data.initData, process.env["TELEGRAM_BOT_TOKEN"] ?? "");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.rpc("ensure_daily_quest", { p_account: account.id });
     return getAccountSnapshot(account.id);
   });
 

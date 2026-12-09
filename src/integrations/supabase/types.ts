@@ -78,6 +78,261 @@ export type Database = {
           },
         ]
       }
+      battle_days: {
+        Row: {
+          created_at: string
+          day: string
+          settled_at: string | null
+          status: string
+          week_start: string
+          winner_entry_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          settled_at?: string | null
+          status?: string
+          week_start: string
+          winner_entry_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          settled_at?: string | null
+          status?: string
+          week_start?: string
+          winner_entry_id?: string | null
+        }
+        Relationships: []
+      }
+      battle_entries: {
+        Row: {
+          account_id: string
+          created_at: string
+          day: string
+          eliminated: boolean
+          id: string
+          render_id: string
+          seed: number
+          votes_received: number
+          wins: number
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          created_at?: string
+          day: string
+          eliminated?: boolean
+          id?: string
+          render_id: string
+          seed: number
+          votes_received?: number
+          wins?: number
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          day?: string
+          eliminated?: boolean
+          id?: string
+          render_id?: string
+          seed?: number
+          votes_received?: number
+          wins?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "battle_entries_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_entries_day_fkey"
+            columns: ["day"]
+            isOneToOne: false
+            referencedRelation: "battle_days"
+            referencedColumns: ["day"]
+          },
+          {
+            foreignKeyName: "battle_entries_render_id_fkey"
+            columns: ["render_id"]
+            isOneToOne: false
+            referencedRelation: "crafted_putyas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      battle_matches: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          day: string
+          id: string
+          left_entry_id: string
+          position: number
+          right_entry_id: string | null
+          round: number
+          status: string
+          target_votes: number
+          vote_count: number
+          winner_entry_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          day: string
+          id?: string
+          left_entry_id: string
+          position: number
+          right_entry_id?: string | null
+          round: number
+          status?: string
+          target_votes?: number
+          vote_count?: number
+          winner_entry_id?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          day?: string
+          id?: string
+          left_entry_id?: string
+          position?: number
+          right_entry_id?: string | null
+          round?: number
+          status?: string
+          target_votes?: number
+          vote_count?: number
+          winner_entry_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "battle_matches_day_fkey"
+            columns: ["day"]
+            isOneToOne: false
+            referencedRelation: "battle_days"
+            referencedColumns: ["day"]
+          },
+          {
+            foreignKeyName: "battle_matches_left_entry_id_fkey"
+            columns: ["left_entry_id"]
+            isOneToOne: false
+            referencedRelation: "battle_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_matches_right_entry_id_fkey"
+            columns: ["right_entry_id"]
+            isOneToOne: false
+            referencedRelation: "battle_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_matches_winner_entry_id_fkey"
+            columns: ["winner_entry_id"]
+            isOneToOne: false
+            referencedRelation: "battle_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      battle_votes: {
+        Row: {
+          account_id: string
+          chosen_entry_id: string
+          created_at: string
+          match_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          chosen_entry_id: string
+          created_at?: string
+          match_id: string
+        }
+        Update: {
+          account_id?: string
+          chosen_entry_id?: string
+          created_at?: string
+          match_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "battle_votes_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_votes_chosen_entry_id_fkey"
+            columns: ["chosen_entry_id"]
+            isOneToOne: false
+            referencedRelation: "battle_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_votes_match_id_fkey"
+            columns: ["match_id"]
+            isOneToOne: false
+            referencedRelation: "battle_matches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      battle_weeks: {
+        Row: {
+          created_at: string
+          settled_at: string | null
+          status: string
+          total_votes: number
+          total_wins: number
+          week_start: string
+          winner_account_id: string | null
+          winner_render_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          settled_at?: string | null
+          status?: string
+          total_votes?: number
+          total_wins?: number
+          week_start: string
+          winner_account_id?: string | null
+          winner_render_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          settled_at?: string | null
+          status?: string
+          total_votes?: number
+          total_wins?: number
+          week_start?: string
+          winner_account_id?: string | null
+          winner_render_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "battle_weeks_winner_account_id_fkey"
+            columns: ["winner_account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "battle_weeks_winner_render_id_fkey"
+            columns: ["winner_render_id"]
+            isOneToOne: false
+            referencedRelation: "crafted_putyas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       club_accounts: {
         Row: {
           created_at: string
@@ -292,11 +547,13 @@ export type Database = {
       }
       daily_challenges: {
         Row: {
+          bonus_sparks: number
           created_at: string
           day_index: number
           id: string
           is_active: boolean
           prompt: string
+          required_trait_slug: string | null
           slug: string
           sponsor_name: string | null
           sponsor_url: string | null
@@ -304,28 +561,242 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          bonus_sparks?: number
           created_at?: string
           day_index: number
           id?: string
           is_active?: boolean
           prompt: string
+          required_trait_slug?: string | null
           slug: string
           sponsor_name?: string | null
           sponsor_url?: string | null
           title: string
         }
         Update: {
+          bonus_sparks?: number
           created_at?: string
           day_index?: number
           id?: string
           is_active?: boolean
           prompt?: string
+          required_trait_slug?: string | null
           slug?: string
           sponsor_name?: string | null
           sponsor_url?: string | null
           title?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "daily_challenges_required_trait_slug_fkey"
+            columns: ["required_trait_slug"]
+            isOneToOne: false
+            referencedRelation: "club_traits"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      daily_quest_states: {
+        Row: {
+          account_id: string
+          claimed_at: string | null
+          completed_render_id: string | null
+          created_at: string
+          day: string
+          required_trait_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          claimed_at?: string | null
+          completed_render_id?: string | null
+          created_at?: string
+          day: string
+          required_trait_id: string
+        }
+        Update: {
+          account_id?: string
+          claimed_at?: string | null
+          completed_render_id?: string | null
+          created_at?: string
+          day?: string
+          required_trait_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_quest_states_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "daily_quest_states_completed_render_id_fkey"
+            columns: ["completed_render_id"]
+            isOneToOne: false
+            referencedRelation: "crafted_putyas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "daily_quest_states_required_trait_id_fkey"
+            columns: ["required_trait_id"]
+            isOneToOne: false
+            referencedRelation: "club_traits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gang_members: {
+        Row: {
+          account_id: string
+          gang_id: string
+          joined_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          gang_id: string
+          joined_at?: string
+        }
+        Update: {
+          account_id?: string
+          gang_id?: string
+          joined_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gang_members_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gang_members_gang_id_fkey"
+            columns: ["gang_id"]
+            isOneToOne: false
+            referencedRelation: "gangs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gangs: {
+        Row: {
+          created_at: string
+          id: string
+          invite_code: string
+          member_count: number
+          motto: string
+          name: string
+          owner_account_id: string
+          points: number
+          tag: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          invite_code?: string
+          member_count?: number
+          motto?: string
+          name: string
+          owner_account_id: string
+          points?: number
+          tag: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invite_code?: string
+          member_count?: number
+          motto?: string
+          name?: string
+          owner_account_id?: string
+          points?: number
+          tag?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gangs_owner_account_id_fkey"
+            columns: ["owner_account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_prizes: {
+        Row: {
+          account_id: string
+          created_at: string
+          display_name: string
+          failure_note: string | null
+          gift_emoji: string | null
+          gift_id: string | null
+          handle: string
+          id: string
+          pay_for_upgrade: boolean
+          period: string
+          period_key: string
+          render_id: string | null
+          sent_at: string | null
+          stars_cost: number | null
+          status: string
+          upgrade_stars: number
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          created_at?: string
+          display_name: string
+          failure_note?: string | null
+          gift_emoji?: string | null
+          gift_id?: string | null
+          handle?: string
+          id?: string
+          pay_for_upgrade?: boolean
+          period: string
+          period_key: string
+          render_id?: string | null
+          sent_at?: string | null
+          stars_cost?: number | null
+          status?: string
+          upgrade_stars?: number
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          display_name?: string
+          failure_note?: string | null
+          gift_emoji?: string | null
+          gift_id?: string | null
+          handle?: string
+          id?: string
+          pay_for_upgrade?: boolean
+          period?: string
+          period_key?: string
+          render_id?: string | null
+          sent_at?: string | null
+          stars_cost?: number | null
+          status?: string
+          upgrade_stars?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_prizes_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_prizes_render_id_fkey"
+            columns: ["render_id"]
+            isOneToOne: false
+            referencedRelation: "crafted_putyas"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       leaderboard_players: {
         Row: {
@@ -400,6 +871,51 @@ export type Database = {
           },
         ]
       }
+      reward_wallet_topups: {
+        Row: {
+          amount: number
+          asset: string
+          created_at: string
+          id: string
+          occurred_at: string
+          public_note: string
+          source: string
+          tx_hash: string
+          wallet_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          asset: string
+          created_at?: string
+          id?: string
+          occurred_at: string
+          public_note?: string
+          source: string
+          tx_hash: string
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          asset?: string
+          created_at?: string
+          id?: string
+          occurred_at?: string
+          public_note?: string
+          source?: string
+          tx_hash?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_wallet_topups_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "reward_wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reward_wallets: {
         Row: {
           id: string
@@ -433,6 +949,52 @@ export type Database = {
           wallet_address?: string | null
         }
         Relationships: []
+      }
+      season_snapshots: {
+        Row: {
+          account_id: string
+          captured_at: string
+          display_name: string
+          handle: string
+          points: number
+          rank: number
+          season_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          captured_at?: string
+          display_name: string
+          handle?: string
+          points: number
+          rank: number
+          season_id: string
+        }
+        Update: {
+          account_id?: string
+          captured_at?: string
+          display_name?: string
+          handle?: string
+          points?: number
+          rank?: number
+          season_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "season_snapshots_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "season_snapshots_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "seasons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       seasons: {
         Row: {
@@ -598,6 +1160,49 @@ export type Database = {
           },
         ]
       }
+      streak_chest_opens: {
+        Row: {
+          account_id: string
+          created_at: string
+          day: string
+          level: number
+          sparks: number
+          trait_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          created_at?: string
+          day: string
+          level: number
+          sparks: number
+          trait_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          day?: string
+          level?: number
+          sparks?: number
+          trait_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "streak_chest_opens_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "club_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "streak_chest_opens_trait_id_fkey"
+            columns: ["trait_id"]
+            isOneToOne: false
+            referencedRelation: "club_traits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       wallet_challenges: {
         Row: {
           account_id: string
@@ -646,7 +1251,30 @@ export type Database = {
         }
         Returns: Json
       }
+      cast_battle_vote: {
+        Args: { p_account: string; p_choice: string; p_match: string }
+        Returns: Json
+      }
+      claim_daily_quest: {
+        Args: { p_account: string; p_render: string }
+        Returns: Json
+      }
       complete_daily_drama: { Args: { p_account: string }; Returns: Json }
+      create_putya_gang: {
+        Args: {
+          p_account: string
+          p_motto: string
+          p_name: string
+          p_tag: string
+        }
+        Returns: Json
+      }
+      ensure_battle_bracket: { Args: { p_day: string }; Returns: undefined }
+      ensure_daily_quest: { Args: { p_account: string }; Returns: Json }
+      enter_daily_battle: {
+        Args: { p_account: string; p_render: string }
+        Returns: string
+      }
       fail_putya_forge: {
         Args: {
           p_account: string
@@ -669,10 +1297,17 @@ export type Database = {
         Args: { p_account: string; p_trait: string }
         Returns: Json
       }
+      get_next_battle_match: { Args: { p_account: string }; Returns: string }
       grant_account_trait: {
         Args: { p_account: string; p_trait: string }
         Returns: Json
       }
+      join_putya_gang: {
+        Args: { p_account: string; p_invite_code: string }
+        Returns: Json
+      }
+      leave_putya_gang: { Args: { p_account: string }; Returns: boolean }
+      open_streak_chest: { Args: { p_account: string }; Returns: Json }
       random_club_trait: {
         Args: { p_category?: string }
         Returns: {
@@ -696,6 +1331,11 @@ export type Database = {
       set_putya_visibility: {
         Args: { p_account: string; p_public: boolean; p_render: string }
         Returns: undefined
+      }
+      settle_battle_results: { Args: Record<PropertyKey, never>; Returns: Json }
+      settle_expired_seasons: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       sync_telegram_account: {
         Args: {

@@ -15,6 +15,20 @@
       "when": 1796675875067,
       "tag": "0001_real_ai_forge_accounts_traits_sparks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796850789768,
+      "tag": "0002_putya_battles_gifts_gangs_and_season_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796850874504,
+      "tag": "0003_tighten_battle_gang_and_reward_rules",
+      "breakpoints": true
     }
   ]
 }

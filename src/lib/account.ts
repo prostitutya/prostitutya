@@ -39,12 +39,21 @@ export type ClubAccount = {
   tonAddress: string | null;
 };
 
+export type DailyQuestState = {
+  day: string;
+  requiredTrait: TraitRecipe;
+  completedRenderId: string | null;
+  claimedAt: string | null;
+};
+
 export type AccountSnapshot = {
   account: ClubAccount;
   traits: OwnedTrait[];
   renders: PutyaRender[];
   ownedItems: string[];
   pointEvents: Array<{ action: string; reference: string }>;
+  dailyQuest: DailyQuestState | null;
+  chestOpenedToday: boolean;
 };
 
 export function rarityRank(rarity: TraitRarity) {

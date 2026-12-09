@@ -10,7 +10,8 @@ import { PunkButton } from "@/components/ui/punk-button";
 import { AccountGate } from "@/components/account-gate";
 import { RenderCard } from "@/components/render-card";
 import { useClubAccount } from "@/components/club-account";
-import { completeDailyDrama, fusePutyaTrait, generatePutya, recordDailyShare, setPutyaVisibility } from "@/lib/account.functions";
+import { fusePutyaTrait, generatePutya, recordDailyShare, setPutyaVisibility } from "@/lib/account.functions";
+import { claimDailyQuest } from "@/lib/quest.functions";
 import { canFusion, TRAIT_CATEGORIES, type OwnedTrait, type TraitCategory } from "@/lib/account";
 import { captionSafetyError } from "@/lib/forge-rules";
 import { shareToTelegram, shareToX } from "@/lib/telegram";
@@ -40,7 +41,7 @@ function ForgePage() {
   const { snapshot, initData, updateSnapshot, refresh } = useClubAccount();
   const forge = useServerFn(generatePutya);
   const fuse = useServerFn(fusePutyaTrait);
-  const complete = useServerFn(completeDailyDrama);
+  const complete = useServerFn(claimDailyQuest);
   const recordShare = useServerFn(recordDailyShare);
   const visibility = useServerFn(setPutyaVisibility);
   const challenge = todaysChallenge(data.challenges);
@@ -104,14 +105,14 @@ function ForgePage() {
   }
 
   async function submitDrama() {
+    if (!latestRender) return;
     setSubmitting(true);
     try {
-      const result = await complete({ data: { initData } });
+      const result = await complete({ data: { initData, renderId: latestRender.id } });
       updateSnapshot(result.snapshot);
-      if (result.awarded) {
-        const drop = result.droppedTrait as unknown as OwnedTrait;
-        toast.success(`+250 points and a ${drop.rarity} drop: ${drop.name}.`);
-      } else toast("Today's drama points and trait drop are already claimed.");
+      const quest = result.result as { awarded?: boolean; trait?: OwnedTrait } | null;
+      if (quest?.awarded) toast.success(`+250 points, +2 Sparks and a rare drop: ${quest.trait?.name ?? "quest trait"}.`);
+      else toast("Today's quest is already claimed.");
     } catch (error) { toast.error(error instanceof Error ? error.message : "Submission failed."); }
     finally { setSubmitting(false); }
   }
@@ -176,7 +177,7 @@ function ForgePage() {
             <div className="mt-7 bg-primary p-5 text-primary-foreground clip-punk">
               <div className="flex items-center gap-2 font-display text-[10px] font-bold uppercase tracking-wider"><Flame className="size-4" /> 02 / Today's drama</div>
               <h2 className="mt-4 font-display text-xl font-black uppercase tracking-[-0.04em]">{challenge?.title}</h2><p className="mt-2 text-sm font-medium leading-relaxed">{challenge?.prompt}</p>
-              <PunkButton variant="secondary" className="mt-5 w-full" disabled={submitted || submitting || !renders.length} onClick={() => void submitDrama()}>{submitting ? <LoaderCircle className="size-4 animate-spin" /> : submitted ? <Check className="size-4" /> : <Crown className="size-4" />}{submitted ? "Daily drop claimed" : renders.length ? "Submit render · +250 + trait drop" : "Craft a render before submitting"}</PunkButton>
+              <PunkButton variant="secondary" className="mt-5 w-full" disabled={submitted || submitting || !latestRender} onClick={() => void submitDrama()}>{submitting ? <LoaderCircle className="size-4 animate-spin" /> : submitted ? <Check className="size-4" /> : <Crown className="size-4" />}{submitted ? "Daily quest claimed" : latestRender ? `Use ${snapshot?.dailyQuest?.requiredTrait.name ?? "today's quest part"} · +250 +2 Sparks + rare` : "Craft a render before submitting"}</PunkButton>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2"><PunkButton variant="secondary" onClick={() => void share("telegram")}><Send className="size-4" /> Telegram {shared && "· claimed"}</PunkButton><PunkButton variant="secondary" onClick={() => void share("x")}><Share2 className="size-4" /> Post to X {shared && "· claimed"}</PunkButton></div>
           </section>

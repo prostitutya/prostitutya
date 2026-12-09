@@ -10,12 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BattleRouteImport } from './routes/battle'
 import { Route as ForgeRouteImport } from './routes/forge'
+import { Route as GangsRouteImport } from './routes/gangs'
+import { Route as GiftVaultRouteImport } from './routes/gift-vault'
 import { Route as HeartRouteImport } from './routes/heart'
 import { Route as RewardsRouteImport } from './routes/rewards'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as WantedRouteImport } from './routes/wanted'
+import { Route as ApiPublicJobsSettleClubRouteImport } from './routes/api/public/jobs/settle-club'
 import { Route as ApiPublicRenderIdRouteImport } from './routes/api/public/render/$id'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
@@ -24,9 +28,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattleRoute = BattleRouteImport.update({
+  id: '/battle',
+  path: '/battle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgeRoute = ForgeRouteImport.update({
   id: '/forge',
   path: '/forge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GangsRoute = GangsRouteImport.update({
+  id: '/gangs',
+  path: '/gangs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftVaultRoute = GiftVaultRouteImport.update({
+  id: '/gift-vault',
+  path: '/gift-vault',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeartRoute = HeartRouteImport.update({
@@ -55,6 +74,11 @@ const WantedRoute = WantedRouteImport.update({
   path: '/wanted',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsSettleClubRoute = ApiPublicJobsSettleClubRouteImport.update({
+  id: '/api/public/jobs/settle-club',
+  path: '/api/public/jobs/settle-club',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRenderIdRoute = ApiPublicRenderIdRouteImport.update({
   id: '/api/public/render/$id',
   path: '/api/public/render/$id',
@@ -69,35 +93,47 @@ const ApiPublicTelegramWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/battle': typeof BattleRoute
   '/forge': typeof ForgeRoute
+  '/gangs': typeof GangsRoute
+  '/gift-vault': typeof GiftVaultRoute
   '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/jobs/settle-club': typeof ApiPublicJobsSettleClubRoute
   '/api/public/render/$id': typeof ApiPublicRenderIdRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/battle': typeof BattleRoute
   '/forge': typeof ForgeRoute
+  '/gangs': typeof GangsRoute
+  '/gift-vault': typeof GiftVaultRoute
   '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/jobs/settle-club': typeof ApiPublicJobsSettleClubRoute
   '/api/public/render/$id': typeof ApiPublicRenderIdRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/battle': typeof BattleRoute
   '/forge': typeof ForgeRoute
+  '/gangs': typeof GangsRoute
+  '/gift-vault': typeof GiftVaultRoute
   '/heart': typeof HeartRoute
   '/rewards': typeof RewardsRoute
   '/shop': typeof ShopRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wanted': typeof WantedRoute
+  '/api/public/jobs/settle-club': typeof ApiPublicJobsSettleClubRoute
   '/api/public/render/$id': typeof ApiPublicRenderIdRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -105,46 +141,62 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/battle'
     | '/forge'
+    | '/gangs'
+    | '/gift-vault'
     | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/jobs/settle-club'
     | '/api/public/render/$id'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/battle'
     | '/forge'
+    | '/gangs'
+    | '/gift-vault'
     | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/jobs/settle-club'
     | '/api/public/render/$id'
     | '/api/public/telegram/webhook'
   id:
     | '__root__'
     | '/'
+    | '/battle'
     | '/forge'
+    | '/gangs'
+    | '/gift-vault'
     | '/heart'
     | '/rewards'
     | '/shop'
     | '/tonconnect-manifest.json'
     | '/wanted'
+    | '/api/public/jobs/settle-club'
     | '/api/public/render/$id'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BattleRoute: typeof BattleRoute
   ForgeRoute: typeof ForgeRoute
+  GangsRoute: typeof GangsRoute
+  GiftVaultRoute: typeof GiftVaultRoute
   HeartRoute: typeof HeartRoute
   RewardsRoute: typeof RewardsRoute
   ShopRoute: typeof ShopRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   WantedRoute: typeof WantedRoute
+  ApiPublicJobsSettleClubRoute: typeof ApiPublicJobsSettleClubRoute
   ApiPublicRenderIdRoute: typeof ApiPublicRenderIdRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
@@ -158,11 +210,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battle': {
+      id: '/battle'
+      path: '/battle'
+      fullPath: '/battle'
+      preLoaderRoute: typeof BattleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forge': {
       id: '/forge'
       path: '/forge'
       fullPath: '/forge'
       preLoaderRoute: typeof ForgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gangs': {
+      id: '/gangs'
+      path: '/gangs'
+      fullPath: '/gangs'
+      preLoaderRoute: typeof GangsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-vault': {
+      id: '/gift-vault'
+      path: '/gift-vault'
+      fullPath: '/gift-vault'
+      preLoaderRoute: typeof GiftVaultRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heart': {
@@ -200,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WantedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/settle-club': {
+      id: '/api/public/jobs/settle-club'
+      path: '/api/public/jobs/settle-club'
+      fullPath: '/api/public/jobs/settle-club'
+      preLoaderRoute: typeof ApiPublicJobsSettleClubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/render/$id': {
       id: '/api/public/render/$id'
       path: '/api/public/render/$id'
@@ -219,12 +299,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BattleRoute: BattleRoute,
   ForgeRoute: ForgeRoute,
+  GangsRoute: GangsRoute,
+  GiftVaultRoute: GiftVaultRoute,
   HeartRoute: HeartRoute,
   RewardsRoute: RewardsRoute,
   ShopRoute: ShopRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
   WantedRoute: WantedRoute,
+  ApiPublicJobsSettleClubRoute: ApiPublicJobsSettleClubRoute,
   ApiPublicRenderIdRoute: ApiPublicRenderIdRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }

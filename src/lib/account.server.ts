@@ -1,16 +1,20 @@
 import type { AccountSnapshot, OwnedTrait, PutyaRender, TraitRecipe } from "./account";
+import { utcDayKey } from "./points";
 
 export async function getAccountSnapshot(accountId: string): Promise<AccountSnapshot> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const [accountResult, ownedResult, catalogResult, rendersResult, itemsResult, eventsResult] = await Promise.all([
+  const today = utcDayKey();
+  const [accountResult, ownedResult, catalogResult, rendersResult, itemsResult, eventsResult, questResult, chestResult] = await Promise.all([
     supabaseAdmin.from("club_accounts").select("*").eq("id", accountId).single(),
     supabaseAdmin.from("account_traits").select("trait_id, copies").eq("account_id", accountId),
     supabaseAdmin.from("club_traits").select("*").order("sort_order"),
     supabaseAdmin.from("crafted_putyas").select("*").eq("account_id", accountId).order("created_at", { ascending: false }).limit(30),
     supabaseAdmin.from("account_shop_items").select("item_slug").eq("account_id", accountId),
     supabaseAdmin.from("point_events").select("action, reference").eq("account_id", accountId).order("created_at", { ascending: false }).limit(300),
+    supabaseAdmin.from("daily_quest_states").select("day, required_trait_id, completed_render_id, claimed_at").eq("account_id", accountId).eq("day", today).maybeSingle(),
+    supabaseAdmin.from("streak_chest_opens").select("day").eq("account_id", accountId).eq("day", today).maybeSingle(),
   ]);
-  const firstError = accountResult.error ?? ownedResult.error ?? catalogResult.error ?? rendersResult.error ?? itemsResult.error ?? eventsResult.error;
+  const firstError = accountResult.error ?? ownedResult.error ?? catalogResult.error ?? rendersResult.error ?? itemsResult.error ?? eventsResult.error ?? questResult.error ?? chestResult.error;
   if (firstError || !accountResult.data) throw new Error("Your club collection could not be loaded.");
 
   const catalog = new Map((catalogResult.data ?? []).map((trait) => [trait.id, trait]));
@@ -36,6 +40,7 @@ export async function getAccountSnapshot(accountId: string): Promise<AccountSnap
     refusalReason: render.refusal_reason,
     createdAt: render.created_at,
   }));
+  const requiredTrait = questResult.data ? catalog.get(questResult.data.required_trait_id) : undefined;
 
   return {
     account: {
@@ -53,5 +58,12 @@ export async function getAccountSnapshot(accountId: string): Promise<AccountSnap
     renders,
     ownedItems: (itemsResult.data ?? []).map((item) => item.item_slug),
     pointEvents: eventsResult.data ?? [],
+    dailyQuest: questResult.data && requiredTrait ? {
+      day: questResult.data.day,
+      requiredTrait: { id: requiredTrait.id, slug: requiredTrait.slug, name: requiredTrait.name, category: requiredTrait.category as TraitRecipe["category"], prompt: requiredTrait.prompt, rarity: requiredTrait.rarity as TraitRecipe["rarity"] },
+      completedRenderId: questResult.data.completed_render_id,
+      claimedAt: questResult.data.claimed_at,
+    } : null,
+    chestOpenedToday: Boolean(chestResult.data),
   };
 }

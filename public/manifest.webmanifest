@@ -1,0 +1,14 @@
+{
+  "name": "Putya's Club — Forge, Battle, Win",
+  "short_name": "Putya's Club",
+  "description": "Forge your Putya, battle the club, win Telegram Gifts and recruit your gang.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#110c12",
+  "theme_color": "#110c12",
+  "icons": [
+    { "src": "/putya-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/putya-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

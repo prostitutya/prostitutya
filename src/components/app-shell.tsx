@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Flame, Heart, Home, ShoppingBag, Trophy, Vault, WandSparkles } from "lucide-react";
+import { Flame, Gift, Heart, Home, ShoppingBag, Swords, Trophy, Users, Vault, WandSparkles } from "lucide-react";
 import { Brand } from "./brand";
 import { WalletButton } from "./wallet-button";
 import { cn } from "@/lib/utils";
@@ -8,9 +8,18 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { to: "/", label: "Club", icon: Home },
   { to: "/forge", label: "Forge", icon: WandSparkles },
-  { to: "/wanted", label: "Wanted", icon: Trophy },
+  { to: "/battle", label: "Battle", icon: Swords },
+  { to: "/gangs", label: "Gangs", icon: Users },
   { to: "/shop", label: "Glam shop", icon: ShoppingBag },
+  { to: "/gift-vault", label: "Gift vault", icon: Gift },
+] as const;
+
+const desktopNavItems = [
+  ...navItems.slice(0, 3),
+  { to: "/wanted", label: "Wanted", icon: Trophy },
+  ...navItems.slice(3, 5),
   { to: "/rewards", label: "Rewards", icon: Vault },
+  ...navItems.slice(5),
   { to: "/heart", label: "Heart", icon: Heart },
 ] as const;
 
@@ -25,7 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between gap-4 px-4 md:px-8">
           <Link to="/" aria-label="Putya's Club home"><Brand /></Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
               return (
                 <Link

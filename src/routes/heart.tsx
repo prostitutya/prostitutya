@@ -119,7 +119,7 @@ function HeartSwap({ lowLiquidity }: { lowLiquidity: boolean }) {
     finally { setBusy(false); }
   }
   async function confirm() {
-    if (!prepared || !quote || expired || wallet?.account.chain !== "-239") return;
+    if (!prepared || !quote || expired || !address || wallet?.account.chain !== "-239") return;
     setBusy(true); setPhase("signing"); setError(null);
     try {
       await tonConnect.sendTransaction({ validUntil: prepared.validUntil, network: "-239", from: address, messages: prepared.messages });
