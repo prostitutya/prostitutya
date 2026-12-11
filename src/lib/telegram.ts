@@ -12,7 +12,7 @@ export type TelegramWebApp = {
   isVersionAtLeast?: (version: string) => boolean;
   HapticFeedback?: {
     impactOccurred: (style: "light" | "medium" | "heavy" | "rigid" | "soft") => void;
-    notificationOccurred: (type: "error" | "success" | "warning") => void;
+    notificationOccurred: (type: "error" | "success" | "warning" ) => void;
     selectionChanged: () => void;
   };
   initData: string;
@@ -46,10 +46,10 @@ export function shareToX(text: string, url: string) {
   window.open(shareUrl, "_blank", "noopener,noreferrer");
 }
 
-export function sharePutyaInline(query = "") {
+export function sharePutyaInline(referralUrl: string, query = "") {
   const app = getTelegramWebApp();
   if (!app?.switchInlineQuery) {
-    shareToTelegram("Forge your Putya, battle the club and crown the chaos.", window.location.origin);
+    shareToTelegram("Forge your Putya, battle the club and crown the chaos.", referralUrl);
     return false;
   }
   app.switchInlineQuery(query, ["users", "groups", "channels"]);
@@ -63,11 +63,12 @@ export function sharePutyaStory(renderId: string, referralUrl: string) {
   return true;
 }
 
-export function requestPutyaFullscreen() {
+export async function requestPutyaFullscreen() {
   const app = getTelegramWebApp();
   if (app?.requestFullscreen) { app.requestFullscreen(); return true; }
-  if (document.documentElement.requestFullscreen) { void document.documentElement.requestFullscreen(); return true; }
-  return false;
+  if (!document.documentElement.requestFullscreen) return false;
+  await document.documentElement.requestFullscreen();
+  return true;
 }
 
 export function addPutyaToHomeScreen() {

@@ -18,6 +18,7 @@ import { shareToTelegram, shareToX } from "@/lib/telegram";
 import { utcDayKey } from "@/lib/points";
 import { cn } from "@/lib/utils";
 import putyaArt from "@/assets/putya-original.jpg.asset.json";
+import { clubFeedback } from "@/lib/experience";
 
 export const Route = createFileRoute("/forge")({
   loader: ({ context }) => context.queryClient.ensureQueryData(clubQueryOptions),
@@ -62,6 +63,7 @@ function ForgePage() {
   const submitted = Boolean(snapshot?.pointEvents.some((event) => event.action === "meme" && event.reference === today));
   const shared = Boolean(snapshot?.pointEvents.some((event) => event.action === "share" && event.reference === today));
   const captionError = captionSafetyError(caption);
+  const questTrait = snapshot?.dailyQuest?.requiredTrait;
   const shareUrl = typeof window === "undefined" || !snapshot ? "" : `${window.location.origin}/?ref=${snapshot.account.referralCode}`;
 
   useEffect(() => {
@@ -86,6 +88,7 @@ function ForgePage() {
       const result = await forge({ data: { initData, requestId: crypto.randomUUID(), traitIds: chaos ? [] : selectedIds, chaos, caption } });
       updateSnapshot(result.snapshot);
       setLatestRenderId(result.renderId);
+      clubFeedback("success");
       toast.success(`${chaos ? "Chaos recipe" : "Curated recipe"} rendered and saved to your gallery.`);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "The forge missed its cue. Try again.");
@@ -145,9 +148,9 @@ function ForgePage() {
         <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
           <section className="relative xl:sticky xl:top-32 xl:self-start">
             <div className={cn("relative aspect-[2/3] overflow-hidden border bg-background clip-punk", latestRender?.rarity === "legendary" ? "border-gold/70 shadow-[var(--shadow-legendary)]" : latestRender?.rarity === "rare" ? "border-ice/60 shadow-[var(--shadow-rare)]" : "border-primary/40")}>
-              <img src={latestRender?.imageUrl ?? putyaArt.url} alt={latestRender ? "Your latest AI-crafted Putya" : "Original Putya reference artwork"} className="h-full w-full object-cover" />
+              <img key={latestRender?.id ?? "reference"} src={latestRender?.imageUrl ?? putyaArt.url} alt={latestRender ? "Your latest AI-crafted Putya" : "Original Putya reference artwork"} className="forge-reveal h-full w-full object-cover" />
               <div className="absolute left-4 top-4 bg-background/90 px-3 py-2 font-display text-[9px] font-bold uppercase tracking-wider text-primary">{latestRender ? `${latestRender.rarity} / AI ORIGINAL` : "REFERENCE ART / ORIGINAL PUTYA"}</div>
-              {pending && <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/85 p-8 text-center backdrop-blur-md"><LoaderCircle className="size-12 animate-spin text-primary" /><h2 className="mt-6 font-display text-2xl font-black uppercase">Putya is getting ready.</h2><p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">Reading six traits, editing the original art and saving your collectible. This can take a minute—keep this page open.</p><div className="mt-6 flex flex-wrap justify-center gap-2 text-[9px] font-bold uppercase tracking-wider text-acid"><span>Mix traits</span><span>×</span><span>AI render</span><span>×</span><span>Save gallery</span></div></div>}
+              {pending && <div className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-background/85 p-8 text-center backdrop-blur-md"><div className="forge-scan" /><LoaderCircle className="size-12 animate-spin text-primary" /><h2 className="mt-6 font-display text-2xl font-black uppercase">Putya is getting ready.</h2><p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">Reading six traits, editing the original art and saving your collectible. This can take a minute—keep this page open.</p><div className="mt-6 flex flex-wrap justify-center gap-2 text-[9px] font-bold uppercase tracking-wider text-acid"><span>Mix traits</span><span>×</span><span>AI render</span><span>×</span><span>Save gallery</span></div></div>}
             </div>
             <div className="mt-3 flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><span>{latestRender ? "Saved in your collection" : "Your AI render appears here"}</span>{latestRender && <button className="flex items-center gap-1.5 text-primary" onClick={() => latestRender.imageUrl && window.open(latestRender.imageUrl, "_blank", "noopener,noreferrer")}><Download className="size-3" /> Full size</button>}</div>
           </section>
@@ -160,7 +163,7 @@ function ForgePage() {
               <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6">{TRAIT_CATEGORIES.map((category) => <button key={category} onClick={() => setActiveCategory(category)} className={cn("min-h-12 border px-2 text-[9px] font-bold uppercase tracking-wider", activeCategory === category ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground")}>{categoryLabels[category]}</button>)}</div>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">{traits.filter((trait) => trait.category === activeCategory).map((trait) => {
                 const isSelected = selected[activeCategory] === trait.id;
-                return <div key={trait.id} className={cn("border p-3", isSelected ? "border-primary bg-primary/10" : "border-border bg-background")}>
+                return <div key={trait.id} className={cn("trait-choice border p-3", isSelected ? "border-primary bg-primary/10" : "border-border bg-background")}>
                   <button className="w-full text-left" onClick={() => setSelected((current) => ({ ...current, [activeCategory]: trait.id }))}>
                     <div className="flex items-center justify-between gap-2"><span className="text-xs font-bold">{trait.name}</span>{isSelected && <Check className="size-4 text-primary" />}</div>
                     <div className="mt-2 flex items-center justify-between text-[9px] font-bold uppercase tracking-wider"><span className={trait.rarity === "legendary" ? "text-gold" : trait.rarity === "rare" ? "text-ice" : "text-muted-foreground"}>{trait.rarity}</span><span className="text-muted-foreground">×{trait.copies}</span></div>
@@ -177,6 +180,7 @@ function ForgePage() {
             <div className="mt-7 bg-primary p-5 text-primary-foreground clip-punk">
               <div className="flex items-center gap-2 font-display text-[10px] font-bold uppercase tracking-wider"><Flame className="size-4" /> 02 / Today's drama</div>
               <h2 className="mt-4 font-display text-xl font-black uppercase tracking-[-0.04em]">{challenge?.title}</h2><p className="mt-2 text-sm font-medium leading-relaxed">{challenge?.prompt}</p>
+              {questTrait && !submitted && <PunkButton variant="outline" size="sm" className="mt-4 w-full border-primary-foreground/50 text-primary-foreground" onClick={() => { setChaos(false); setActiveCategory(questTrait.category); setSelected((current) => ({ ...current, [questTrait.category]: questTrait.id })); toast(`${questTrait.name} equipped. Generate a new render, then claim the quest.`); }}><WandSparkles className="size-3.5" /> Equip {questTrait.name}</PunkButton>}
               <PunkButton variant="secondary" className="mt-5 w-full" disabled={submitted || submitting || !latestRender} onClick={() => void submitDrama()}>{submitting ? <LoaderCircle className="size-4 animate-spin" /> : submitted ? <Check className="size-4" /> : <Crown className="size-4" />}{submitted ? "Daily quest claimed" : latestRender ? `Use ${snapshot?.dailyQuest?.requiredTrait.name ?? "today's quest part"} · +250 +2 Sparks + rare` : "Craft a render before submitting"}</PunkButton>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2"><PunkButton variant="secondary" onClick={() => void share("telegram")}><Send className="size-4" /> Telegram {shared && "· claimed"}</PunkButton><PunkButton variant="secondary" onClick={() => void share("x")}><Share2 className="size-4" /> Post to X {shared && "· claimed"}</PunkButton></div>

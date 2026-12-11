@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ClubAccountProvider } from "@/components/club-account";
 import { AppShell } from "@/components/app-shell";
+import { FirstTimeIntro } from "@/components/intro";
 
 const FALLBACK_MANIFEST = "https://project--e5443cd8-365d-4b2a-b17e-37ec00a88489-dev.lovable.app/tonconnect-manifest.json";
 
@@ -72,6 +73,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/putya-icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -106,6 +109,7 @@ function RootComponent() {
           <AppShell>
             <Outlet />
           </AppShell>
+          <FirstTimeIntro />
           <Toaster theme="dark" position="top-center" richColors closeButton />
         </ClubAccountProvider>
       </TonConnectUIProvider>

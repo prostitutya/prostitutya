@@ -4,6 +4,8 @@ import { Flame, Gift, Heart, Home, ShoppingBag, Swords, Trophy, Users, Vault, Wa
 import { Brand } from "./brand";
 import { WalletButton } from "./wallet-button";
 import { cn } from "@/lib/utils";
+import { ExperienceControls } from "./experience-controls";
+import { clubFeedback } from "@/lib/experience";
 
 const navItems = [
   { to: "/", label: "Club", icon: Home },
@@ -29,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground" onClickCapture={(event) => { if (event.target instanceof Element && event.target.closest("button:not(:disabled), a[href]")) clubFeedback("tap"); }}>
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between gap-4 px-4 md:px-8">
           <Link to="/" aria-label="Putya's Club home"><Brand /></Link>
@@ -52,7 +54,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             })}
           </nav>
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-acid md:flex">
+            <div className="hidden md:block"><ExperienceControls /></div>
+            <div className="hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-acid xl:flex">
               <span className="size-1.5 rounded-full bg-acid" /> Season 00
             </div>
             <WalletButton compact />
@@ -73,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1500px] px-4 pb-28 pt-6 md:px-8 md:pb-16 md:pt-10 lg:pb-10">{children}</main>
+      <main className="mx-auto max-w-[1500px] px-4 pb-28 pt-6 md:px-8 md:pb-16 md:pt-10 lg:pb-10"><div className="mb-4 flex justify-end md:hidden"><ExperienceControls /></div>{children}</main>
 
       <footer className="hidden border-t border-border py-8 md:block">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between px-8 text-xs text-muted-foreground">

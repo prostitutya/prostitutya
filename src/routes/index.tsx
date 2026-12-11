@@ -7,6 +7,7 @@ import { PutyaPortrait } from "@/components/putya-portrait";
 import { Eyebrow } from "@/components/brand";
 import { PunkButton, punkButtonStyles } from "@/components/ui/punk-button";
 import { WalletButton } from "@/components/wallet-button";
+import { StreakChest } from "@/components/streak-chest";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(clubQueryOptions),
@@ -93,11 +94,13 @@ function HomePage() {
         </div>
       </section>
 
+      <StreakChest />
+
       <section className="grid gap-6 md:grid-cols-3">
         {[
-          { icon: WandSparkles, number: "01", title: "Craft your Putya", copy: "Mix six collectible traits and let real AI reimagine the original Putya. Every render joins your gallery.", points: "Make it yours" },
-          { icon: Share2, number: "02", title: "Feed the timeline", copy: "Turn the daily hot take into a meme. Send it to Telegram or X without leaving the club.", points: "+100 share pts" },
-          { icon: Trophy, number: "03", title: "Get Most Wanted", copy: "Memes, votes, invites and streaks push you up the weekly board. Looking innocent won't help.", points: "+500 invite pts" },
+          { icon: WandSparkles, number: "01", title: "Forge your Putya", copy: "Mix six collectible traits, complete the daily recipe quest and save a real AI original to your gallery.", points: "+250 quest pts" },
+          { icon: Trophy, number: "02", title: "Battle & win gifts", copy: "Enter the daily bracket, swipe verified votes and crown the weekly Queen. Gifts send only when funded.", points: "+25 per battle vote" },
+          { icon: Share2, number: "03", title: "Share & recruit", copy: "Drop your Putya into chats, post Story and X cards, then grow your gang with your own referral link.", points: "+500 invite pts" },
         ].map((item) => (
           <article key={item.number} className="group border border-border bg-card p-6 transition-colors hover:border-primary/60 md:p-8 clip-punk">
             <div className="flex items-center justify-between"><item.icon className="size-6 text-primary" /><span className="font-display text-3xl font-black text-secondary">{item.number}</span></div>

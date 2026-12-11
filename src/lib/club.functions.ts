@@ -8,7 +8,7 @@ import { telegramCall } from "./telegram.server";
 export type ClubData = {
   challenges: Array<{ slug: string; dayIndex: number; title: string; prompt: string; requiredTraitSlug: string | null; bonusSparks: number; sponsorName: string | null; sponsorUrl: string | null }>;
   players: Array<{ id: string; displayName: string; handle: string; points: number; weeklyPoints: number; streakDays: number; rankTitle: string }>;
-  seasons: Array<{ slug: string; name: string; status: string; description: string; startsAt: string | null; endsAt: string | null }>;
+  seasons: Array<{ id: string; slug: string; name: string; status: string; description: string; startsAt: string | null; endsAt: string | null }>;
   seasonSnapshots: Array<{ seasonId: string; displayName: string; handle: string; points: number; rank: number; capturedAt: string }>;
   shopItems: Array<{ slug: string; name: string; description: string; category: string; starsPrice: number; badge: string | null; isNft: boolean }>;
   community: Array<{ id: string; displayName: string; handle: string; caption: string; rarity: "common" | "rare" | "legendary"; voteCount: number; createdAt: string }>;
@@ -43,7 +43,7 @@ export const getClubData = createServerFn({ method: "GET" }).handler(async (): P
   return {
     challenges: (challenges.data ?? []).map((row) => ({ slug: row.slug, dayIndex: row.day_index, title: row.title, prompt: row.prompt, requiredTraitSlug: row.required_trait_slug, bonusSparks: row.bonus_sparks, sponsorName: row.sponsor_name, sponsorUrl: row.sponsor_url })),
     players: (players.data ?? []).map((row) => ({ id: row.id, displayName: row.display_name, handle: row.handle, points: row.points, weeklyPoints: row.weekly_points, streakDays: row.streak_days, rankTitle: row.rank_title })),
-    seasons: (seasons.data ?? []).map((row) => ({ slug: row.slug, name: row.name, status: row.status, description: row.description, startsAt: row.starts_at, endsAt: row.ends_at })),
+    seasons: (seasons.data ?? []).map((row) => ({ id: row.id, slug: row.slug, name: row.name, status: row.status, description: row.description, startsAt: row.starts_at, endsAt: row.ends_at })),
     seasonSnapshots: (snapshots.data ?? []).map((row) => ({ seasonId: row.season_id, displayName: row.display_name, handle: row.handle, points: row.points, rank: row.rank, capturedAt: row.captured_at })),
     shopItems: (shopItems.data ?? []).map((row) => ({ slug: row.slug, name: row.name, description: row.description, category: row.category, starsPrice: row.stars_price, badge: row.badge, isNft: row.is_nft })),
     community: (community.data ?? []).map((row) => ({ id: row.render_id, displayName: row.display_name, handle: row.handle, caption: row.caption, rarity: row.rarity as "common" | "rare" | "legendary", voteCount: row.vote_count, createdAt: row.created_at })),

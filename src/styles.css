@@ -200,6 +200,15 @@
   50% { box-shadow: var(--shadow-neon); }
 }
 
+.forge-reveal { animation: forge-reveal 700ms cubic-bezier(.2,.8,.2,1) both; }
+.forge-scan { position: absolute; inset-inline: 0; height: 22%; background: linear-gradient(transparent, color-mix(in oklab, var(--primary) 28%, transparent), transparent); animation: forge-scan 2.2s ease-in-out infinite; }
+.battle-deal { animation: battle-deal 450ms cubic-bezier(.2,.8,.2,1) both; }
+.trait-choice { transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.trait-choice:active { transform: scale(.98); }
+@keyframes forge-reveal { from { opacity: 0; transform: scale(.96) rotate(-1deg); filter: saturate(.4); } to { opacity: 1; transform: scale(1) rotate(0); filter: saturate(1); } }
+@keyframes forge-scan { 0%, 100% { top: -20%; opacity: 0; } 20%, 80% { opacity: 1; } 50% { top: 100%; } }
+@keyframes battle-deal { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
 .heart-scene { background: var(--background); }
 .heart-scrim { background: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 38%, color-mix(in oklab, var(--background) 20%, transparent) 100%); }
 .heart-beat { animation: heart-beat 1.8s ease-in-out infinite; }

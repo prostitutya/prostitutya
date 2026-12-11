@@ -33,6 +33,10 @@ export type GiftChoice = {
   totalCost: number;
 };
 
+export function previewTelegramGift(gifts: TelegramGift[], weekly: boolean, seedText: string): GiftChoice | null {
+  return chooseTelegramGift(gifts, Number.MAX_SAFE_INTEGER, weekly, seedText);
+}
+
 export function chooseTelegramGift(gifts: TelegramGift[], balance: number, weekly: boolean, seedText: string): GiftChoice | null {
   const eligible = gifts.flatMap((gift) => {
     const upgradeStars = weekly ? gift.upgrade_star_count ?? 0 : 0;

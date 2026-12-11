@@ -68,7 +68,7 @@ export async function downloadBattleShareCard(input: ShareCardInput) {
   context.fillText(`${input.playerName} · ${input.caption}`.slice(0, story ? 54 : 72), pad, story ? 1690 : 535);
   context.font = `500 ${story ? 25 : 18}px 'Space Grotesk', sans-serif`;
   context.fillStyle = foreground;
-  context.fillText(`Forge yours: ${input.referralUrl}`.slice(0, story ? 74 : 92), pad, story ? 1770 : 590);
+  wrap(context, `Forge yours: ${input.referralUrl}`, pad, story ? 1750 : 575, canvas.width - pad * 2, story ? 34 : 24, 2);
   context.fillStyle = acid;
   context.font = `700 ${story ? 22 : 16}px 'Space Grotesk', sans-serif`;
   context.fillText("$PUTYA IS PRE-LAUNCH · POINTS ARE NOT MONEY", pad, story ? 1840 : 635);

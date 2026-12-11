@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Crown, Gift, Users, WandSparkles, X } from "lucide-react";
 import { PunkButton } from "./ui/punk-button";
+import { clubFeedback } from "@/lib/experience";
 
 const steps = [
   { icon: WandSparkles, eyebrow: "01 / Forge", title: "Make your bad influence.", copy: "Mix six collectible parts and spend one Spark on a unique AI Putya. Your gallery stays private until you share it." },
@@ -12,7 +13,7 @@ export function FirstTimeIntro() {
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
   useEffect(() => { if (!window.localStorage.getItem("putya-intro-v1")) setVisible(true); }, []);
-  function close() { window.localStorage.setItem("putya-intro-v1", "done"); setVisible(false); }
+  function close() { window.localStorage.setItem("putya-intro-v1", "done"); clubFeedback("success"); setVisible(false); }
   if (!visible) return null;
   const current = steps[step]!;
   return <div className="fixed inset-0 z-[100] flex items-end justify-center bg-background/85 p-4 backdrop-blur-xl md:items-center" role="dialog" aria-modal="true" aria-label="Welcome to Putya's Club">

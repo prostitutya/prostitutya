@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createPublicClient } from "./public-server";
-import { chooseTelegramGift, utcWeekStart } from "./game";
+import { chooseTelegramGift, previewTelegramGift, utcWeekStart } from "./game";
 import { getTelegramGiftCatalog, getTelegramStarsBalance } from "./telegram.server";
 import { utcDayKey } from "./points";
 
@@ -15,8 +15,8 @@ export const getGiftVault = createServerFn({ method: "GET" }).handler(async () =
   try {
     const [gifts, stars] = await Promise.all([getTelegramGiftCatalog(), getTelegramStarsBalance()]);
     balance = stars;
-    daily = chooseTelegramGift(gifts, stars, false, utcDayKey());
-    weekly = chooseTelegramGift(gifts, stars, true, utcWeekStart());
+    daily = chooseTelegramGift(gifts, stars, false, utcDayKey()) ?? previewTelegramGift(gifts, false, utcDayKey());
+    weekly = chooseTelegramGift(gifts, stars, true, utcWeekStart()) ?? previewTelegramGift(gifts, true, utcWeekStart());
   } catch (error) {
     console.error("Gift catalog unavailable", error);
     catalogError = "Telegram's live gift catalog is temporarily unavailable.";
@@ -25,6 +25,8 @@ export const getGiftVault = createServerFn({ method: "GET" }).handler(async () =
     balance,
     daily,
     weekly,
+    dailyAffordable: Boolean(daily && balance !== null && daily.totalCost <= balance),
+    weeklyAffordable: Boolean(weekly && balance !== null && weekly.totalCost <= balance),
     catalogError,
     prizes: (prizes ?? []).map((prize) => ({
       id: prize.id, period: prize.period as "daily" | "weekly", periodKey: prize.period_key,

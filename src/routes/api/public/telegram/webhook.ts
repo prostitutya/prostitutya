@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import { buildInlinePutyaResults, filterInlinePutyas } from "@/lib/inline-share";
+import { telegramCall } from "@/lib/telegram.server";
 
 function expectedSecret(connectionKey: string) {
   return createHash("sha256").update(`telegram-webhook:${connectionKey}`).digest("base64url");
@@ -12,6 +14,7 @@ function safeEqual(left: string, right: string) {
 }
 
 const updateSchema = z.object({
+  inline_query: z.object({ id: z.string(), query: z.string().max(256), from: z.object({ id: z.number() }) }).optional(),
   pre_checkout_query: z.object({ id: z.string(), invoice_payload: z.string(), currency: z.string(), total_amount: z.number().int() }).optional(),
   message: z.object({ successful_payment: z.object({
     invoice_payload: z.string(), currency: z.string(), total_amount: z.number().int(),
@@ -30,17 +33,19 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         const update = updateSchema.parse(await request.json());
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-        async function telegramCall(method: string, body: object) {
-          const response = await fetch(`https://connector-gateway.lovable.dev/telegram/${method}`, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": connectionKey, "Content-Type": "application/json" },
-            body: JSON.stringify(body),
-          });
-          const responseBody = await response.text();
-          if (!response.ok) {
-            console.error(`Telegram ${method} failed [${response.status}]: ${responseBody}`);
-            throw new Error("Telegram checkout confirmation failed.");
-          }
+        if (update.inline_query) {
+          const { data: shared, error } = await supabaseAdmin.from("community_renders").select("render_id, account_id, display_name, caption, rarity").order("created_at", { ascending: false }).limit(30);
+          if (error) return Response.json({ error: "Putya inline gallery is unavailable" }, { status: 500 });
+          const filtered = filterInlinePutyas((shared ?? []).map((render) => ({ ...render, renderId: render.render_id, displayName: render.display_name })), update.inline_query.query).slice(0, 10);
+          const accountIds = filtered.map((render) => render.account_id);
+          const { data: owners } = accountIds.length ? await supabaseAdmin.from("club_accounts").select("id, referral_code").in("id", accountIds) : { data: [] };
+          const referrals = new Map((owners ?? []).map((owner) => [owner.id, owner.referral_code]));
+          const results = buildInlinePutyaResults(filtered.flatMap((render) => {
+            const referralCode = referrals.get(render.account_id);
+            return referralCode ? [{ renderId: render.render_id, displayName: render.display_name, caption: render.caption, rarity: render.rarity, referralCode }] : [];
+          }), new URL(request.url).origin);
+          await telegramCall("answerInlineQuery", { inline_query_id: update.inline_query.id, results, cache_time: 15, is_personal: true });
+          return Response.json({ ok: true });
         }
 
         if (update.pre_checkout_query) {
